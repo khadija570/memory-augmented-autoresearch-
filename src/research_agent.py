@@ -1,79 +1,77 @@
 
-import os
-import json
-
-from google import genai
-from google.genai import types
-
-from src.experiment_runner import (
-    SEARCH_SPACE,
-    validate_proposal,
-)
+from src.experiment_runner import validate_proposal
+from src.shared_prompt import build_research_prompt
+from src.llm_client import LLMClient
 
 
 class ResearchAgent:
+    """
+    Standard autonomous research agent using
+    chronological experimental history.
+    """
 
-    def __init__(self, model_name="gemini-3.8-flash"):
-
-        self.client = genai.Client(
-            api_key=os.environ["GEMINI_API_KEY"]
-        )
+    def __init__(
+        self,
+        model_name="gemini-3.8-flash",
+        temperature=0.2,
+        timeout_seconds=180
+    ):
 
         self.model_name = model_name
 
+        self.llm = LLMClient(
+            model_name=model_name,
+            temperature=temperature,
+            timeout_seconds=timeout_seconds
+        )
+
+        # Preserve compatibility with existing code
+        self.client = self.llm.client
+
+    def build_context(self, history):
+
+        return {
+            "history": history
+        }
+
     def build_prompt(self, history, baseline_config):
 
-        return f"""
-You are an autonomous machine learning researcher.
+        context = self.build_context(history)
 
-RESEARCH OBJECTIVE:
-Minimize the validation cross-entropy loss
-of a Mini-GPT model trained on TinyStories.
+        return build_research_prompt(
+            baseline_config=baseline_config,
+            experimental_context=context
+        )
 
-ALLOWED SEARCH SPACE:
-{json.dumps(SEARCH_SPACE, indent=2)}
+    @staticmethod
+    def validate_response(proposal):
 
-BASELINE CONFIGURATION:
-{json.dumps(baseline_config, indent=2)}
+        if not isinstance(proposal, dict):
+            raise ValueError(
+                "Proposal must be a dictionary"
+            )
 
-EXPERIMENT HISTORY:
-{json.dumps(history, indent=2)}
+        for field in ["hypothesis", "reasoning"]:
 
-FIXED CONDITIONS:
-- 300 training steps
-- Fixed training seed
-- Fixed model architecture
-- Fixed validation batches
-- Fixed dataset
-- Fixed evaluation metric
+            value = proposal.get(field)
 
-YOUR TASK:
-1. Analyze previous experimental results.
-2. Identify a promising research direction.
-3. Formulate a testable hypothesis.
-4. Propose one new configuration.
-5. Explain why this experiment is useful.
+            if not isinstance(value, str) or not value.strip():
 
-RULES:
-- Never modify the evaluation procedure.
-- Stay within the allowed search space.
-- Avoid repeating identical configurations.
-- Prefer informative experiments.
-- Do not invent experimental results.
-- Do not assume that a hypothesis is proven.
+                raise ValueError(
+                    f"Invalid or missing {field}"
+                )
 
-Return only a JSON object with this structure:
+        if "parameters" not in proposal:
 
-{{
-    "hypothesis": "Your research hypothesis",
-    "reasoning": "Your experimental justification",
-    "parameters": {{
-        "learning_rate": 0.001,
-        "dropout": 0.1,
-        "weight_decay": 0.01
-    }}
-}}
-"""
+            raise ValueError(
+                "Missing hyperparameters"
+            )
+
+        proposal["parameters"] = validate_proposal(
+            proposal["parameters"]
+        )
+
+        return proposal
 
     def propose(self, history, baseline_config):
 
@@ -82,25 +80,10 @@ Return only a JSON object with this structure:
             baseline_config
         )
 
-        response = self.client.models.generate_content(
-            model=self.model_name,
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0.2,
-                response_mime_type="application/json",
-            ),
-        )
+        proposal = self.llm.generate(prompt)
 
-        proposal = json.loads(response.text)
+        return self.validate_response(proposal)
 
-        for field in ["hypothesis", "reasoning"]:
-            if not isinstance(proposal.get(field), str):
-                raise ValueError(
-                    f"Invalid or missing {field}"
-                )
+    def get_metrics(self):
 
-        proposal["parameters"] = validate_proposal(
-            proposal["parameters"]
-        )
-
-        return proposal
+        return self.llm.get_metrics()

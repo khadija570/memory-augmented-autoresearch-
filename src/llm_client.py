@@ -17,7 +17,7 @@ class LLMClient:
         self,
         model_name="gemini-3.8-flash",
         temperature=0.2,
-        timeout_seconds=120
+        timeout_seconds=180
     ):
 
         self.model_name = model_name
