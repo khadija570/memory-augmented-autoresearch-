@@ -62,7 +62,7 @@ def test_memory_augmented_agent():
             baseline_config=baseline
         )
 
-        assert "STRUCTURED EXPERIMENTAL MEMORY" in prompt
+        assert "AVAILABLE EXPERIMENTAL KNOWLEDGE" in prompt
 
         print("PASS: Structured prompt construction")
 

@@ -41,7 +41,7 @@
             303
         ],
         "max_proposal_attempts": 3,
-        "api_timeout_seconds": 120,
+        "api_timeout_seconds": 180,
         "temperature": 0.2,
         "initial_knowledge": "baseline_only",
         "duplicate_policy": "reject_and_retry",
