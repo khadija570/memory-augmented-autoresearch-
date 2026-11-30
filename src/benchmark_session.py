@@ -332,7 +332,11 @@ class BenchmarkSession:
 
             self.memory_manager.record_proposal_failure(
                 reason=failure["reason"],
-                parameters=failure["parameters"],
+                parameters=(
+                    None
+                    if failure["category"] == "invalid"
+                    else failure["parameters"]
+                ),
                 attempt=failure["attempt"],
                 operational=failure["operational"]
             )

@@ -118,3 +118,42 @@ wall-clock efficiency.
 
 Memory augmentation does not directly modify
 the research LLM's neural network weights.
+## Protocol Version 2 — Research Model Update
+
+The original benchmark protocol used Gemini 3.8 Flash as the underlying research model. During the pre-benchmark integration tests, repeated HTTP 503 errors prevented reliable access to this model.
+
+Several alternative models were evaluated through diagnostic requests. Gemini 3.5 Flash Lite successfully returned a structured JSON response and subsequently generated valid research proposals.
+
+The updated protocol therefore uses Gemini 3.5 Flash Lite for both the Standard Agent and the Memory-Augmented Agent.
+
+All other experimental settings remain unchanged, including the target MiniGPT architecture, TinyStories dataset, hyperparameter search space, training budget, evaluation procedure and initial baseline.
+
+A preliminary smoke test consisting of six real training experiments was completed successfully across all three research strategies.
+
+The smoke-test results and earlier pilot experiments are excluded from the formal benchmark analysis and are not used to initialize experimental memory.
+
+The formal benchmark consists of three independent research sessions per strategy, with ten training experiments per session, resulting in ninety planned experiments.
+
+The model change was made before formal benchmark execution for operational reasons, rather than on the basis of comparative validation-loss performance.
+## Formal Benchmark Recovery Policy
+
+Completed sessions are immutable experimental records,
+regardless of their performance.
+
+Failed training experiments consume the allocated
+experimental budget.
+
+Incomplete and interrupted sessions are preserved
+and reported separately.
+
+Recovery may continue sessions that have not yet
+started, but incomplete sessions must not be silently
+replaced.
+
+Primary performance aggregation includes completed
+sessions. Completion rates and operational failures
+are reported alongside performance metrics.
+
+Any additional replacement runs must be explicitly
+documented and excluded from the original planned
+benchmark analysis unless separately justified.

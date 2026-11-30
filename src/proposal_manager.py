@@ -1,5 +1,6 @@
 
 from copy import deepcopy
+from src.json_safety import make_json_safe
 
 from src.experiment_runner import (
     SEARCH_SPACE,
@@ -113,7 +114,7 @@ class ProposalManager:
             "attempt": attempt,
             "category": category,
             "reason": str(reason),
-            "parameters": parameters,
+            "parameters": make_json_safe(parameters),
             "operational": category == "operational"
         }
 
