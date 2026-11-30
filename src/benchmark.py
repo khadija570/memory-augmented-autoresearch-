@@ -1,4 +1,5 @@
 
+import json
 import time
 import uuid
 
@@ -18,6 +19,10 @@ from src.benchmark_session import (
 
 from src.evaluation_metrics import (
     aggregate_run_metrics
+)
+
+from src.benchmark_recovery import (
+    inspect_benchmark
 )
 
 
@@ -96,7 +101,138 @@ class BenchmarkRunner:
             self.build_execution_plan()
         )
 
+        # Recovery attributes
+
+        self.archived_attempts = []
+
+        self.previous_elapsed_seconds = 0.0
+
         self.save_progress()
+
+    @classmethod
+    def resume(
+        cls,
+        benchmark_dir,
+        config_path="configs/benchmark.json"
+    ):
+        """
+        Recover an existing benchmark without
+        repeating previously completed sessions.
+        """
+
+        state = inspect_benchmark(
+            benchmark_dir
+        )
+
+        current_config = load_benchmark_config(
+            config_path
+        )
+
+        if current_config != state["config"]:
+
+            raise ValueError(
+                "Current configuration differs "
+                "from the saved benchmark protocol"
+            )
+
+        # Restore the runner without creating
+        # a new benchmark directory.
+
+        runner = cls.__new__(cls)
+
+        runner.config_path = config_path
+
+        runner.config = current_config
+
+        runner.benchmark_dir = Path(
+            benchmark_dir
+        )
+
+        runner.benchmark_id = (
+            runner.benchmark_dir.name
+            .removeprefix("benchmark_")
+        )
+
+        settings = state["settings"]
+
+        runner.methods = settings["methods"]
+
+        runner.runs_per_method = settings[
+            "runs_per_method"
+        ]
+
+        runner.experiments_per_run = settings[
+            "experiments_per_run"
+        ]
+
+        runner.baseline_loss = settings[
+            "baseline_loss"
+        ]
+
+        runner.execution_plan = state[
+            "execution_plan"
+        ]
+
+        runner.results = state[
+            "completed_results"
+        ]
+
+        runner.archived_attempts = state[
+            "archived_attempts"
+        ]
+
+        with open(
+            runner.benchmark_dir
+            / "session_errors.json",
+            encoding="utf-8"
+        ) as f:
+
+            runner.session_errors = json.load(f)
+
+        with open(
+            runner.benchmark_dir
+            / "progress.json",
+            encoding="utf-8"
+        ) as f:
+
+            previous_progress = json.load(f)
+
+        runner.previous_elapsed_seconds = (
+            previous_progress.get(
+                "total_elapsed_seconds", 0.0
+            )
+        )
+
+        runner.started = None
+
+        runner.status = "initialized"
+
+        runner.validate_execution_settings()
+
+        print("\n" + "=" * 60)
+
+        print("BENCHMARK RECOVERED")
+
+        print("Benchmark ID:", runner.benchmark_id)
+
+        print(
+            "Completed sessions:",
+            state["completed_sessions"]
+        )
+
+        print(
+            "Pending sessions:",
+            state["pending_sessions"]
+        )
+
+        print(
+            "Archived attempts:",
+            len(runner.archived_attempts)
+        )
+
+        print("=" * 60)
+
+        return runner
 
     def validate_execution_settings(self):
 
@@ -168,12 +304,18 @@ class BenchmarkRunner:
         return plan
 
     def get_elapsed_seconds(self):
+        """
+        Include elapsed time from previous
+        benchmark executions.
+        """
+
+        previous = self.previous_elapsed_seconds
 
         if self.started is None:
 
-            return 0.0
+            return previous
 
-        return (
+        return previous + (
             time.perf_counter()
             - self.started
         )
@@ -294,7 +436,10 @@ class BenchmarkRunner:
 
         return {
             "benchmark_id": self.benchmark_id,
-            "protocol_id": self.config["protocol_id"],
+
+            "protocol_id":
+                self.config["protocol_id"],
+
             "status": self.status,
 
             "planned_sessions":
@@ -343,10 +488,13 @@ class BenchmarkRunner:
             self.benchmark_dir / "effective_settings.json",
             {
                 "methods": self.methods,
+
                 "runs_per_method":
                     self.runs_per_method,
+
                 "experiments_per_run":
                     self.experiments_per_run,
+
                 "baseline_loss":
                     self.baseline_loss
             }
@@ -370,6 +518,15 @@ class BenchmarkRunner:
         save_json(
             self.benchmark_dir / "progress.json",
             self.get_progress()
+        )
+
+        # Preserve interrupted and incomplete
+        # attempts for later auditing.
+
+        save_json(
+            self.benchmark_dir
+            / "archived_attempts.json",
+            self.archived_attempts
         )
 
     def print_comparison(self):
@@ -470,6 +627,30 @@ class BenchmarkRunner:
                 start=1
             ):
 
+                # Skip sessions already completed
+                # before benchmark recovery.
+
+                already_completed = any(
+                    record["run_index"]
+                    == task["run_index"]
+                    and record.get("status")
+                    == "completed"
+                    and record.get("budget_completed")
+                    for record in self.results[
+                        task["method"]
+                    ]
+                )
+
+                if already_completed:
+
+                    print(
+                        "Skipping completed session:",
+                        task["method"],
+                        task["run_index"]
+                    )
+
+                    continue
+
                 print("\n" + "-" * 60)
 
                 print(
@@ -494,9 +675,13 @@ class BenchmarkRunner:
 
                     self.session_errors.append({
                         "method": task["method"],
-                        "run_index": task["run_index"],
+
+                        "run_index":
+                            task["run_index"],
+
                         "error_type":
                             type(exc).__name__,
+
                         "reason": str(exc)
                     })
 
@@ -534,7 +719,9 @@ class BenchmarkRunner:
 
                 else:
 
-                    self.status = "completed_with_incomplete_runs"
+                    self.status = (
+                        "completed_with_incomplete_runs"
+                    )
 
         except KeyboardInterrupt:
 
@@ -554,6 +741,8 @@ class BenchmarkRunner:
 
         return {
             "progress": self.get_progress(),
+
             "comparison": self.aggregate_results(),
+
             "results": deepcopy(self.results)
         }
