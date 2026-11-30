@@ -1,0 +1,48 @@
+{
+  "protocol_id": "tinystories_minigpt_benchmark_v2",
+  "dataset_fingerprints": {
+    "data/train.pt": {
+      "sha256": "9fe959bb9a9aa82daf8808033a416f2c63d376580a498ea0e41ed5d1c55140bf",
+      "size_bytes": 69621723
+    },
+    "data/val.pt": {
+      "sha256": "d0848787af418d4936a2ae5d30ce800b22d74a004e9ed67b15a5350a0a88d310",
+      "size_bytes": 6348493
+    },
+    "data/test.pt": {
+      "sha256": "0e5f990a219ccd3c67e3473d1d5574f85172148f761b74bc189d050d2d42fb0a",
+      "size_bytes": 6421844
+    },
+    "data/metadata.json": {
+      "sha256": "01d70560c8c0e03b9649a5b9e2da2fb695e0954ea1be090590676fc45a8d2b67",
+      "size_bytes": 284
+    }
+  },
+  "environment": {
+    "python_version": "3.13.16",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "gpu": "Tesla T4",
+    "google_genai_version": "2.12.1",
+    "datasets_version": "4.8.5",
+    "git_commit": "0504b39a14d46a6ad5b70c740eed3a3731e445eb",
+    "git_status": "M configs/benchmark_v2.json\n?? memory-augmented-autoresearch-/\n?? results/baseline/",
+    "cublas_workspace_config": ":4096:8",
+    "research_model": "gemini-3.5-flash-lite"
+  },
+  "baseline_verification": {
+    "experiment_id": 0,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.01
+    },
+    "best_val_loss": 2.002828299999237,
+    "best_step": 300,
+    "elapsed_seconds": 11.839136481999958
+  },
+  "baseline_config_sha256": "ed9694d6b30839389e66de0cb533bec35f96bffa8125dc8a11e55517db80d81b",
+  "benchmark_config_sha256": "d248c73a1d4ae6a72a77bb2d2878a8fe0a09115f01ae8948d22dcb9be0e55ca9",
+  "git_tag": "benchmark-v2.0"
+}

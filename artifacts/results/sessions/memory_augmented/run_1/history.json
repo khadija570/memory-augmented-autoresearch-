@@ -1,0 +1,207 @@
+[
+  {
+    "experiment_id": 0,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "status": "success",
+    "valid": true,
+    "parameters": {
+      "learning_rate": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.01
+    },
+    "best_val_loss": 2.002828299999237,
+    "decision": "BASELINE",
+    "hypothesis": null,
+    "reasoning": "Shared initial baseline"
+  },
+  {
+    "experiment_id": 1,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.002,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 1.9879209697246552,
+    "best_step": 300,
+    "elapsed_seconds": 11.929999597999995,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Increasing the learning rate slightly from the baseline (0.001 to 0.002) while reducing weight decay will accelerate convergence and lower validation cross-entropy loss within the 300-step budget.",
+    "reasoning": "The baseline learning rate of 0.001 yielded a valid loss of 2.0028, but given the very short training budget of 300 steps, a slightly higher learning rate can help the optimizer traverse the loss landscape more efficiently. Reducing weight decay simultaneously prevents over-regularization of the small MiniGPT architecture on the TinyStories dataset.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": 0.7443139421680625,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 2,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0025,
+      "dropout": 0.1,
+      "weight_decay": 0.0005
+    },
+    "best_val_loss": 1.9921471118927,
+    "best_step": 300,
+    "elapsed_seconds": 12.010938470999918,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Increasing the learning rate slightly beyond the current best value will accelerate convergence and lower validation loss further within the strict 300-step training budget, while optimizing weight decay for regularization.",
+    "reasoning": "Experiment 1 (lr: 0.002, weight_decay: 0.001) outperformed Experiment 0 (lr: 0.001, weight_decay: 0.01). This suggests that a higher learning rate and a smaller weight decay are beneficial for quick convergence on this task within the short 300-step budget. Testing a slightly higher learning rate (e.g., 0.0025) with a similarly low weight decay (e.g., 0.0005) will explore the upper bound of the learning rate to see if faster optimization yields a better minimum before overfitting sets in.",
+    "reference_loss": 1.9879209697246552,
+    "valid": true,
+    "improvement_pct": -0.21259105529885897,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 3,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0018,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 1.9590697050094605,
+    "best_step": 300,
+    "elapsed_seconds": 12.121312066999963,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Refining the learning rate slightly below 0.002 while maintaining a low weight decay will provide more stable gradient updates and achieve a lower validation loss than the current optimum.",
+    "reasoning": "Experiment 1 achieved a strong validation loss of 1.9879 with a learning rate of 0.002 and weight decay of 0.001. Experiment 2 demonstrated that increasing the learning rate to 0.0025 caused validation loss to degrade (1.9921), indicating that the optimal learning rate lies strictly below 0.0025. Therefore, exploring a learning rate around 0.0018 with a slightly adjusted weight decay strikes an effective balance between exploration and exploitation around the current best configuration.",
+    "reference_loss": 1.9879209697246552,
+    "valid": true,
+    "improvement_pct": 1.4513285565467309,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 4,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0016,
+      "dropout": 0.1,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 1.9819281339645385,
+    "best_step": 300,
+    "elapsed_seconds": 11.89853865100008,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Fine-tuning the learning rate slightly below the current optimum of 0.0018 (specifically around 0.0016) while maintaining a low weight decay of 0.001 will improve stability and reduce validation loss, as learning rates above 0.0018 showed consistent performance degradation.",
+    "reasoning": "Experiment 3 established the current best validation loss (1.959) using a learning rate of 0.0018 and weight decay of 0.001. Increasing the learning rate to 0.002 (Experiment 1) and 0.0025 (Experiment 2) led to degraded performance. This suggests an upper boundary where higher learning rates hinder convergence on this 300-step budget. Exploring a slightly lower learning rate near 0.0016 will help determine if the optimum lies in the finer grain between 0.001 and 0.0018.",
+    "reference_loss": 1.9590697050094605,
+    "valid": true,
+    "improvement_pct": -1.166800185650748,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 5,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00175,
+      "dropout": 0.1,
+      "weight_decay": 0.0008
+    },
+    "best_val_loss": 1.9674081027507782,
+    "best_step": 300,
+    "elapsed_seconds": 11.853772115000083,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Refining the learning rate tightly around the optimal 0.0018 value (e.g., 0.00175) combined with a slightly adjusted weight decay of 0.0008 will achieve faster convergence and lower validation loss within the 300-step budget.",
+    "reasoning": "Experiment 3 established 0.0018 as the best learning rate with a validation loss of 1.959, outperforming both 0.0016 and 0.002. Exploring values immediately adjacent to 0.0018 with minor adjustments to weight decay will test the local sensitivity of the optimum without deviating into suboptimal higher or lower regimes.",
+    "reference_loss": 1.9590697050094605,
+    "valid": true,
+    "improvement_pct": -0.42563047756778766,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 6,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0018,
+      "dropout": 0.1,
+      "weight_decay": 0.0015
+    },
+    "best_val_loss": 1.965044617652893,
+    "best_step": 300,
+    "elapsed_seconds": 11.927564768000138,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Tuning the learning rate slightly around the current optimum of 0.0018 with a slightly higher weight decay (e.g., 0.0015) will provide better regularization and improve generalization, reducing the validation cross-entropy loss below 1.959.",
+    "reasoning": "Experiment 3 established the current best learning rate at 0.0018 with a weight decay of 0.001, achieving a validation loss of 1.95907. Surrounding experiments like 0.0016 and 0.002 showed degradation, indicating that 0.0018 is indeed near an optimal peak for learning rate. However, exploring a slight adjustment in weight decay around this peak while holding learning rate at 0.0018 can test if regularization can be further optimized without destabilizing training.",
+    "reference_loss": 1.9590697050094605,
+    "valid": true,
+    "improvement_pct": -0.3049872410437624,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 7,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0017,
+      "dropout": 0.1,
+      "weight_decay": 0.0005
+    },
+    "best_val_loss": 1.9818042993545533,
+    "best_step": 300,
+    "elapsed_seconds": 12.079350568000109,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Exploring the learning rate region slightly below 0.0018 but closer to it than 0.0016\u2014specifically 0.0017\u2014while slightly reducing weight decay to 0.0005 will prevent underfitting seen at 0.0016 and reduce the validation loss below 1.959.",
+    "reasoning": "The current best experiment (ID 3) used a learning rate of 0.0018 and weight decay of 0.001, achieving a validation loss of 1.95907. Experiment 4 showed that 0.0016 is too low (loss 1.9819), and experiment 5 showed that 0.00175 with weight_decay 0.0008 was slightly suboptimal. Since 0.0018 is currently optimal in the vicinity but higher values (0.002) degrade performance, interpolating strictly between 0.0016 and 0.0018 (e.g., 0.0017) with a slightly lower weight decay (0.0005) may provide an unexploited sweet spot.",
+    "reference_loss": 1.9590697050094605,
+    "valid": true,
+    "improvement_pct": -1.1604790930592712,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 8,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0018,
+      "dropout": 0.1,
+      "weight_decay": 0.0008
+    },
+    "best_val_loss": 1.9543641567230225,
+    "best_step": 300,
+    "elapsed_seconds": 11.885519863999889,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Refining the learning rate precisely at 0.0018 with a slightly reduced weight decay of 0.0008 (tested previously around 0.00175) or a slightly lower dropout will optimize the trade-off between regularization and convergence, achieving a validation loss below 1.959.",
+    "reasoning": "Experiment 3 established a strong local minimum with learning_rate=0.0018, dropout=0.1, and weight_decay=0.001. Surrounding tests (learning_rate at 0.0016, 0.0017, and 0.002) consistently underperformed. However, minor tweaks to weight_decay around 0.0008 (as in Experiment 5) showed competitive tendencies, suggesting we can test a slight adjustment to weight_decay while keeping the optimal learning_rate at 0.0018 to further reduce validation loss.",
+    "reference_loss": 1.9590697050094605,
+    "valid": true,
+    "improvement_pct": 0.24019299948366385,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 9,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0018,
+      "dropout": 0.1,
+      "weight_decay": 0.0003
+    },
+    "best_val_loss": 1.9509969651699066,
+    "best_step": 300,
+    "elapsed_seconds": 12.021133563000149,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Refining the learning rate around the current optimum of 0.0018 with an even lower weight decay (e.g., 0.0003) will further reduce the validation cross-entropy loss by minimizing regularization penalty while maintaining fast convergence.",
+    "reasoning": "Experiment 8 established the current best validation loss (1.95436) using learning_rate = 0.0018 and weight_decay = 0.0008. Semantic findings on weight decay indicate that increasing it from 0.0008 to 0.001 or 0.0015 consistently degraded performance, suggesting that lower weight decay values are more favorable around this learning rate. Therefore, testing an even smaller weight_decay (0.0003) while keeping the optimal learning_rate at 0.0018 is a logical exploitation step to test the lower bound of the weight decay search space.",
+    "reference_loss": 1.9543641567230225,
+    "valid": true,
+    "improvement_pct": 0.1722908978622422,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 10,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0018,
+      "dropout": 0.1,
+      "weight_decay": 0.0001
+    },
+    "best_val_loss": 1.9571476340293885,
+    "best_step": 300,
+    "elapsed_seconds": 11.99602178400005,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Fixing the learning rate at the current optimum of 0.0018 and lowering the weight decay even further below 0.0003 (e.g., to 0.0001) will reduce regularization pressure and lower the validation loss further by allowing better optimization convergence within the 300-step budget.",
+    "reasoning": "Semantic findings consistently show that increasing weight decay from 0.0003 to higher values (0.0008, 0.001, 0.0015) consistently degrades validation loss under a learning rate of 0.0018. The best performing configuration so far is experiment 9 with learning_rate=0.0018, dropout=0.1, and weight_decay=0.0003. Since lower weight decay values have performed better, exploring a slightly lower weight decay of 0.0001 while keeping the optimal learning rate of 0.0018 is a logical exploitation step to test the lower boundary of the weight decay trend.",
+    "reference_loss": 1.9509969651699066,
+    "valid": true,
+    "improvement_pct": -0.31525773587998673,
+    "decision": "DISCARD"
+  }
+]

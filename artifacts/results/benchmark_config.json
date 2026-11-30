@@ -1,0 +1,75 @@
+{
+  "protocol_id": "tinystories_minigpt_benchmark_v2",
+  "description": "Controlled comparison of autonomous research strategies",
+  "dataset": "TinyStories",
+  "target_model": "MiniGPT",
+  "research_model": "gemini-3.5-flash-lite",
+  "baseline_config_path": "configs/baseline.json",
+  "methods": [
+    "random_search",
+    "standard_agent",
+    "memory_augmented"
+  ],
+  "training": {
+    "max_steps": 300,
+    "eval_interval": 50,
+    "eval_batches": 20,
+    "seed": 42,
+    "timeout_seconds": 180
+  },
+  "search_space": {
+    "learning_rate": {
+      "min": 0.0001,
+      "max": 0.003
+    },
+    "dropout": {
+      "min": 0.0,
+      "max": 0.3
+    },
+    "weight_decay": {
+      "min": 0.0,
+      "max": 0.1
+    }
+  },
+  "benchmark": {
+    "experiments_per_run": 10,
+    "runs_per_method": 3,
+    "random_search_seeds": [
+      101,
+      202,
+      303
+    ],
+    "max_proposal_attempts": 3,
+    "api_timeout_seconds": 180,
+    "temperature": 0.2,
+    "initial_knowledge": "baseline_only",
+    "duplicate_policy": "reject_and_retry",
+    "decision_policy": "strict_improvement"
+  },
+  "random_search": {
+    "learning_rate_distribution": "log_uniform",
+    "dropout_distribution": "uniform_with_zero",
+    "weight_decay_distribution": "uniform_with_zero",
+    "zero_probability": 0.2
+  },
+  "evaluation": {
+    "primary_metric": "best_validation_loss",
+    "secondary_metrics": [
+      "relative_improvement_pct",
+      "best_loss_trajectory",
+      "convergence_auc",
+      "experiments_to_best",
+      "input_tokens",
+      "output_tokens",
+      "total_tokens",
+      "duplicate_proposals",
+      "invalid_proposals",
+      "operational_failures",
+      "successful_experiments",
+      "llm_inference_seconds",
+      "training_seconds",
+      "total_elapsed_seconds"
+    ],
+    "held_out_test_evaluation": true
+  }
+}

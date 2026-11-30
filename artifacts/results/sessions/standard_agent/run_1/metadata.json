@@ -1,0 +1,15 @@
+{
+  "run_id": "20261130_210917_88a2c624",
+  "method": "standard_agent",
+  "run_index": 1,
+  "protocol_id": "tinystories_minigpt_benchmark_v2",
+  "baseline_loss": 2.002828299999237,
+  "baseline_parameters": {
+    "learning_rate": 0.001,
+    "dropout": 0.1,
+    "weight_decay": 0.01
+  },
+  "experiment_budget": 10,
+  "status": "completed",
+  "stop_reason": null
+}

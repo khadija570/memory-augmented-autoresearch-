@@ -1,0 +1,231 @@
+[
+    {
+        "experiment_id": 0,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "status": "success",
+        "valid": true,
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.1,
+            "weight_decay": 0.01
+        },
+        "best_val_loss": 2.002828299999237,
+        "decision": "KEEP",
+        "hypothesis": null,
+        "reasoning": "Shared initial baseline",
+        "invalid_reason": null,
+        "reference_loss": null,
+        "reference_experiment_id": null,
+        "improvement_pct": null
+    },
+    {
+        "experiment_id": 1,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.1,
+            "weight_decay": 0.001
+        },
+        "best_val_loss": 2.0032119333744047,
+        "best_step": 300,
+        "elapsed_seconds": 12.271613285000058,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Reducing weight decay while keeping learning rate stable will decrease regularization pressure and allow the model to capture finer-grained token dependencies in TinyStories, thereby lowering validation loss.",
+        "reasoning": "The baseline configuration achieved a validation loss of 2.0028 with a learning rate of 0.001, dropout of 0.1, and weight decay of 0.01. Since text generation tasks on smaller models often suffer from underfitting given short training steps (300 optimization steps), reducing the weight decay to 0.001 will decrease the penalty on model weights, facilitating faster initial learning and potentially achieving a lower cross-entropy loss.",
+        "reference_loss": 2.002828299999237,
+        "valid": true,
+        "improvement_pct": -0.019154581307235134,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 0
+    },
+    {
+        "experiment_id": 2,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.0015,
+            "dropout": 0.1,
+            "weight_decay": 0.01
+        },
+        "best_val_loss": 2.0150249660015107,
+        "best_step": 300,
+        "elapsed_seconds": 12.134797762000062,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Increasing the learning rate slightly from the baseline while maintaining moderate dropout and weight decay will accelerate convergence and improve final validation loss on TinyStories within the 300-step budget.",
+        "reasoning": "The current best configuration uses a learning rate of 0.001 with 0.1 dropout and 0.01 weight_decay. Testing a slightly higher learning rate (e.g., 0.0015 or 0.002) can help the optimizer escape shallow local minima more effectively within the short training budget of 300 steps, while keeping weight_decay and dropout robust enough to prevent overfitting.",
+        "reference_loss": 2.002828299999237,
+        "valid": true,
+        "improvement_pct": -0.6089721221873236,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 0
+    },
+    {
+        "experiment_id": 3,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.0008,
+            "dropout": 0.1,
+            "weight_decay": 0.01
+        },
+        "best_val_loss": 2.0072642505168914,
+        "best_step": 300,
+        "elapsed_seconds": 12.110912052000003,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Lowering the learning rate slightly below the baseline (e.g., to 0.0008) while retaining the baseline dropout and weight decay will provide more stable gradient updates, improving convergence and lowering validation cross-entropy loss within the 300-step budget.",
+        "reasoning": "The baseline learning rate of 0.001 achieved the best validation loss so far (2.0028), while increasing it to 0.0015 led to a degraded loss (2.0150). This indicates that the optimization landscape around 0.001 is sensitive to higher learning rates, suggesting that exploring slightly lower learning rates could prevent overshooting and yield finer convergence.",
+        "reference_loss": 2.002828299999237,
+        "valid": true,
+        "improvement_pct": -0.22148431384038364,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 0
+    },
+    {
+        "experiment_id": 4,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.1,
+            "weight_decay": 0.02
+        },
+        "best_val_loss": 2.0019538938999175,
+        "best_step": 300,
+        "elapsed_seconds": 12.241163280000137,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Tuning weight decay around a learning rate of 0.001 (e.g., slightly higher to 0.02 or intermediate) will improve regularization and help reduce validation loss, given that learning rate is currently optimal at 0.001.",
+        "reasoning": "Previous experiments establish that a learning rate of 0.001 is optimal among the tested values (0.0008, 0.001, 0.0015). Both lower (0.0008) and higher (0.0015) learning rates degraded performance. Furthermore, reducing weight decay from 0.01 to 0.001 showed no improvement or a slight degradation. Exploring a slightly higher weight decay (e.g., 0.02) while keeping the optimal learning rate of 0.001 and moderate dropout (0.1) tests whether stronger regularization can further improve generalization within the 300-step budget.",
+        "reference_loss": 2.002828299999237,
+        "valid": true,
+        "improvement_pct": 0.043658565206007915,
+        "decision": "KEEP",
+        "invalid_reason": null,
+        "reference_experiment_id": 0
+    },
+    {
+        "experiment_id": 5,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.1,
+            "weight_decay": 0.03
+        },
+        "best_val_loss": 2.0037826359272004,
+        "best_step": 300,
+        "elapsed_seconds": 12.173960302000069,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Fine-tuning weight decay slightly beyond the current best value while keeping the optimal learning rate of 0.001 and standard dropout will further regularize the model and lower validation loss.",
+        "reasoning": "Experiment 4 achieved the best validation loss (2.00195) using learning_rate=0.001, dropout=0.1, and weight_decay=0.02, improving upon weight_decay=0.01 and 0.001. Since increasing weight decay up to 0.02 consistently improved performance, testing a slightly higher weight decay (e.g., 0.03) while holding the optimal learning rate and dropout constant will determine if further regularization benefits the model under the 300-step budget.",
+        "reference_loss": 2.0019538938999175,
+        "valid": true,
+        "improvement_pct": -0.09134785935156585,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 4
+    },
+    {
+        "experiment_id": 6,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.05,
+            "weight_decay": 0.02
+        },
+        "best_val_loss": 1.9790545582771302,
+        "best_step": 300,
+        "elapsed_seconds": 12.171231783000167,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Tuning the dropout rate slightly around the baseline while maintaining the optimal weight decay of 0.02 and learning rate of 0.001 will help prevent minor overfitting and further reduce the validation cross-entropy loss.",
+        "reasoning": "Experiment 4 established that a learning rate of 0.001 and weight decay of 0.02 achieve the best validation loss so far (2.00195). However, dropout has remained fixed at 0.1 in all previous trials. Exploring a slightly different regularization pressure via dropout (e.g., 0.05 or 0.15) while retaining the optimal weight decay and learning rate is a logical next step to balance exploration and exploitation.",
+        "reference_loss": 2.0019538938999175,
+        "valid": true,
+        "improvement_pct": 1.1438493010534905,
+        "decision": "KEEP",
+        "invalid_reason": null,
+        "reference_experiment_id": 4
+    },
+    {
+        "experiment_id": 7,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.02,
+            "weight_decay": 0.02
+        },
+        "best_val_loss": 1.9227847576141357,
+        "best_step": 300,
+        "elapsed_seconds": 12.328598202999956,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Reducing dropout slightly further around the optimal value (e.g., to 0.02) while maintaining the best performing weight decay of 0.02 and learning rate of 0.001 will decrease regularization on small layers and further lower validation loss.",
+        "reasoning": "Experiment 6 achieved the best validation loss (1.979) by lowering dropout to 0.05 and setting weight decay to 0.02, outperforming the baseline dropout of 0.1. Exploring an even lower dropout value (0.02) while keeping the optimal learning rate and weight decay can determine if further reducing regularization benefits this small architecture under the 300-step budget.",
+        "reference_loss": 1.9790545582771302,
+        "valid": true,
+        "improvement_pct": 2.8432667723915737,
+        "decision": "KEEP",
+        "invalid_reason": null,
+        "reference_experiment_id": 6
+    },
+    {
+        "experiment_id": 8,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.0,
+            "weight_decay": 0.015
+        },
+        "best_val_loss": 1.9054147064685822,
+        "best_step": 300,
+        "elapsed_seconds": 11.708228664999979,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Testing an even lower dropout rate (e.g., 0.0) combined with a slightly tuned weight decay near the current best value (e.g., 0.015) will further reduce validation loss by removing unnecessary regularization on this small dataset and training duration.",
+        "reasoning": "The semantic findings consistently show that lowering dropout from 0.1 down to 0.02 significantly improves validation loss (best so far is 1.9227 at dropout=0.02, weight_decay=0.02, lr=0.001). Exploring dropout=0.0 tests whether completely removing dropout provides even better convergence within the 300-step budget, while adjusting weight_decay slightly allows fine-tuning regularization.",
+        "reference_loss": 1.9227847576141357,
+        "valid": true,
+        "improvement_pct": 0.9033799065011767,
+        "decision": "KEEP",
+        "invalid_reason": null,
+        "reference_experiment_id": 7
+    },
+    {
+        "experiment_id": 9,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.0,
+            "weight_decay": 0.02
+        },
+        "best_val_loss": 1.9084433376789094,
+        "best_step": 300,
+        "elapsed_seconds": 11.520556155999884,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Reducing dropout to zero while slightly increasing weight decay around 0.02 will further regularize and stabilize training, lowering validation loss below the current best of 1.905.",
+        "reasoning": "Experiment 8 achieved the best validation loss (1.905) using dropout = 0.0 and weight_decay = 0.015, and experiments consistently show that lower dropout (0.0 to 0.02) significantly outperforms higher dropout (0.05 to 0.1). Building on this success, we can explore fine-tuning the weight decay slightly higher around 0.02 while keeping dropout at 0.0.",
+        "reference_loss": 1.9054147064685822,
+        "valid": true,
+        "improvement_pct": -0.15894866351379694,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 8
+    },
+    {
+        "experiment_id": 10,
+        "status": "success",
+        "parameters": {
+            "learning_rate": 0.001,
+            "dropout": 0.0,
+            "weight_decay": 0.012
+        },
+        "best_val_loss": 1.9063815534114839,
+        "best_step": 300,
+        "elapsed_seconds": 11.585267196000132,
+        "protocol_id": "tinystories_minigpt_benchmark_v2",
+        "hypothesis": "Setting dropout to 0.0 and slightly reducing weight decay below 0.015 (e.g., to 0.012) will maintain the optimal zero-dropout regularization regime while fine-tuning the weight decay penalty to better fit the model capacity and further reduce validation loss.",
+        "reasoning": "Experiment 8 achieved the best validation loss (1.905) with learning_rate=0.001, dropout=0.0, and weight_decay=0.015. Experiment 9 showed that increasing weight_decay to 0.02 degraded the performance slightly. Across the board, dropout of 0.0 consistently outperformed higher dropout values (0.02, 0.05, 0.1). Therefore, keeping dropout at 0.0 and exploring a fine-grained adjustment of weight_decay just below 0.015 (at 0.012) represents a logical exploitation step to find a more optimal weight decay coefficient.",
+        "reference_loss": 1.9054147064685822,
+        "valid": true,
+        "improvement_pct": -0.05074207413322247,
+        "decision": "DISCARD",
+        "invalid_reason": null,
+        "reference_experiment_id": 8
+    }
+]

@@ -1,0 +1,95 @@
+{
+  "benchmark_id": "benchmark_20261130_210711_35c824ed",
+  "test_dataset_sha256": "0e5f990a219ccd3c67e3473d1d5574f85172148f761b74bc189d050d2d42fb0a",
+  "test_seed": 2029,
+  "eval_batches": 20,
+  "batch_size": 32,
+  "block_size": 128,
+  "selection_metric": "best_validation_loss",
+  "number_of_models": 10,
+  "training_allowed": false,
+  "test_based_selection_allowed": false,
+  "models": [
+    {
+      "method": "random_search",
+      "run": 1,
+      "experiment_id": 10,
+      "expected_val_loss": 1.892519974708557,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/random_search/run_1_20261130_210711_72cb4037/experiments/experiment_010/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "b963466315890ccad28232489ece864f400a5f21a7c6cee995e333f5595c2c2a"
+    },
+    {
+      "method": "random_search",
+      "run": 2,
+      "experiment_id": 1,
+      "expected_val_loss": 1.9919541358947754,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/random_search/run_2_20261130_211348_7a4b590e/experiments/experiment_001/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "bddeb729e49f3b0cb8c4783c496751177f990433b3aec22fbd912b6705e1abc3"
+    },
+    {
+      "method": "random_search",
+      "run": 3,
+      "experiment_id": 9,
+      "expected_val_loss": 1.969731056690216,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/random_search/run_3_20261130_212028_ec68e74e/experiments/experiment_009/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "6cc7a97ab237c7c8f348098a7520c7bc93cd49fbd4e077b5956dd63c28ce2ba7"
+    },
+    {
+      "method": "standard_agent",
+      "run": 1,
+      "experiment_id": 4,
+      "expected_val_loss": 1.8963467478752136,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/standard_agent/run_1_20261130_210917_88a2c624/experiments/experiment_004/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "1b31fda275f207b44893ddbf78c3d726e89b1f07c129ea074c2019eea5b5cad1"
+    },
+    {
+      "method": "standard_agent",
+      "run": 2,
+      "experiment_id": 9,
+      "expected_val_loss": 1.9686591386795045,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/standard_agent/run_2_20261130_211554_e824daae/experiments/experiment_009/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "fe9771e670e9a5340283f0e4ce218edf2beea5c983b68d00058e8e63f8df9e09"
+    },
+    {
+      "method": "standard_agent",
+      "run": 3,
+      "experiment_id": 5,
+      "expected_val_loss": 1.9540392220020295,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/standard_agent/run_3_20261130_212234_9419b55e/experiments/experiment_005/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "b7f86cbd843433dd7d37c4da2f09e88e97d191d184dbc1839abf6c7bc5aa544f"
+    },
+    {
+      "method": "memory_augmented",
+      "run": 1,
+      "experiment_id": 9,
+      "expected_val_loss": 1.9509969651699066,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/memory_augmented/run_1_20261130_211132_f40efa23/experiments/experiment_009/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "cd7d624bff81a7c22fb6db366632a78a908214f3da026f4c296f115d29d2c690"
+    },
+    {
+      "method": "memory_augmented",
+      "run": 2,
+      "experiment_id": 8,
+      "expected_val_loss": 1.9054147064685822,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/memory_augmented/run_2_20261130_211813_83804f10/experiments/experiment_008/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "b0ce0560595b215c7c153f1777c39e91d23b252751431780a1139af68e84780d"
+    },
+    {
+      "method": "memory_augmented",
+      "run": 3,
+      "experiment_id": 10,
+      "expected_val_loss": 1.951988011598587,
+      "checkpoint": "/content/drive/MyDrive/memory-augmented-autoresearch/formal_benchmarks/benchmark_20261130_210711_35c824ed/sessions/memory_augmented/run_3_20261130_212450_eed5560c/experiments/experiment_010/best_model.pt",
+      "checkpoint_step": 300,
+      "checkpoint_sha256": "3a7a429fd194b181574ca42d0167b11831dbbb84954495ad9935f0c228daecf6"
+    }
+  ]
+}

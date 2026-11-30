@@ -1,0 +1,10 @@
+method,run_index,input_tokens,output_tokens,thinking_tokens,total_tokens
+random_search,1,0.0,0.0,0.0,0.0
+random_search,2,0.0,0.0,0.0,0.0
+random_search,3,0.0,0.0,0.0,0.0
+standard_agent,1,27606.0,2917.0,,30523.0
+standard_agent,2,26893.0,2671.0,,29564.0
+standard_agent,3,26283.0,2537.0,,28820.0
+memory_augmented,1,27125.0,2495.0,,29620.0
+memory_augmented,2,30731.0,2171.0,,32902.0
+memory_augmented,3,24620.0,2538.0,,27158.0

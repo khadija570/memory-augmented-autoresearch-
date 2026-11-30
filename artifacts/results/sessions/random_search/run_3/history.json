@@ -1,0 +1,207 @@
+[
+  {
+    "experiment_id": 0,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "status": "success",
+    "valid": true,
+    "parameters": {
+      "learning_rate": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.01
+    },
+    "best_val_loss": 2.002828299999237,
+    "decision": "BASELINE",
+    "hypothesis": null,
+    "reasoning": "Shared initial baseline"
+  },
+  {
+    "experiment_id": 1,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00011136838652833857,
+      "dropout": 0.0584716784027532,
+      "weight_decay": 0.09467435823614156
+    },
+    "best_val_loss": 2.462077808380127,
+    "best_step": 300,
+    "elapsed_seconds": 12.701754989000165,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -22.93004889041487,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 2,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00024104386809677657,
+      "dropout": 0.11948380207501358,
+      "weight_decay": 0.07896862520479686
+    },
+    "best_val_loss": 2.269810950756073,
+    "best_step": 300,
+    "elapsed_seconds": 12.873643854999955,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -13.330281520235046,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 3,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0016697743109752798,
+      "dropout": 0.16317376964961042,
+      "weight_decay": 0.05938661979256709
+    },
+    "best_val_loss": 2.023679769039154,
+    "best_step": 300,
+    "elapsed_seconds": 13.080689258999882,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -1.0411011787643016,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 4,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00015115032438439195,
+      "dropout": 0.14786541601249995,
+      "weight_decay": 0.08224281118826651
+    },
+    "best_val_loss": 2.401120495796204,
+    "best_step": 300,
+    "elapsed_seconds": 12.653171436999855,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -19.886487313821082,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 5,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00099265048703561,
+      "dropout": 0.2816212602819332,
+      "weight_decay": 0.033782732597445464
+    },
+    "best_val_loss": 2.219509994983673,
+    "best_step": 300,
+    "elapsed_seconds": 12.326299499000015,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -10.818785363903569,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 6,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00017055224212953146,
+      "dropout": 0.23869089135773794,
+      "weight_decay": 0.0827204195503925
+    },
+    "best_val_loss": 2.4070892453193666,
+    "best_step": 300,
+    "elapsed_seconds": 11.962901337999938,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -20.184503350600927,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 7,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0010903874957214647,
+      "dropout": 0.0754456479674542,
+      "weight_decay": 0.09904845118748665
+    },
+    "best_val_loss": 2.0146920680999756,
+    "best_step": 300,
+    "elapsed_seconds": 11.951099719000013,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -0.5923507322491421,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 8,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00120835433415673,
+      "dropout": 0.26506512225934514,
+      "weight_decay": 0.07568188479193806
+    },
+    "best_val_loss": 2.1254039645195006,
+    "best_step": 300,
+    "elapsed_seconds": 12.170996973000001,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": -6.120128446373075,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 9,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015817502119320132,
+      "dropout": 0.03829077956172838,
+      "weight_decay": 0.03524227892752179
+    },
+    "best_val_loss": 1.969731056690216,
+    "best_step": 300,
+    "elapsed_seconds": 12.225760267000169,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": 1.652525246873818,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 10,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0008928621787009223,
+      "dropout": 0.14798969366089934,
+      "weight_decay": 0.05533199618789462
+    },
+    "best_val_loss": 2.047821319103241,
+    "best_step": 300,
+    "elapsed_seconds": 12.47212294399992,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": null,
+    "reasoning": "Randomly sampled configuration from the predefined search space.",
+    "reference_loss": 1.969731056690216,
+    "valid": true,
+    "improvement_pct": -3.964513944570785,
+    "decision": "DISCARD"
+  }
+]

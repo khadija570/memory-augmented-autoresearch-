@@ -1,0 +1,4 @@
+method,proposal_attempts,duplicate_proposals,invalid_proposals,operational_failures,successful_experiments,completed_experiments,duplicate_rate_pct,training_success_rate_pct
+memory_augmented,30,0,0,0,30,30,0.0,100.0
+random_search,30,0,0,0,30,30,0.0,100.0
+standard_agent,30,0,0,0,30,30,0.0,100.0

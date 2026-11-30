@@ -1,0 +1,47 @@
+[
+  {
+    "method": "random_search",
+    "run_index": 1,
+    "experiment_budget": 10
+  },
+  {
+    "method": "standard_agent",
+    "run_index": 1,
+    "experiment_budget": 10
+  },
+  {
+    "method": "memory_augmented",
+    "run_index": 1,
+    "experiment_budget": 10
+  },
+  {
+    "method": "random_search",
+    "run_index": 2,
+    "experiment_budget": 10
+  },
+  {
+    "method": "standard_agent",
+    "run_index": 2,
+    "experiment_budget": 10
+  },
+  {
+    "method": "memory_augmented",
+    "run_index": 2,
+    "experiment_budget": 10
+  },
+  {
+    "method": "random_search",
+    "run_index": 3,
+    "experiment_budget": 10
+  },
+  {
+    "method": "standard_agent",
+    "run_index": 3,
+    "experiment_budget": 10
+  },
+  {
+    "method": "memory_augmented",
+    "run_index": 3,
+    "experiment_budget": 10
+  }
+]

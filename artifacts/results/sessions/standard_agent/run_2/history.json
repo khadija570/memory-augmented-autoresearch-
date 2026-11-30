@@ -1,0 +1,207 @@
+[
+  {
+    "experiment_id": 0,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "status": "success",
+    "valid": true,
+    "parameters": {
+      "learning_rate": 0.001,
+      "dropout": 0.1,
+      "weight_decay": 0.01
+    },
+    "best_val_loss": 2.002828299999237,
+    "decision": "BASELINE",
+    "hypothesis": null,
+    "reasoning": "Shared initial baseline"
+  },
+  {
+    "experiment_id": 1,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.002,
+      "dropout": 0.05,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 1.9812756836414338,
+    "best_step": 300,
+    "elapsed_seconds": 12.560003685000083,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Reducing dropout and weight decay while slightly increasing the learning rate will accelerate convergence and improve final validation loss on the TinyStories dataset for the MiniGPT model within the 300-step training budget.",
+    "reasoning": "The baseline configuration achieved a validation loss of 2.003 with moderate regularization (dropout=0.1, weight_decay=0.01) and a learning rate of 0.001. Given the short training budget of 300 steps, reducing regularization prevents underfitting and allows the model to capture patterns faster, while a slightly higher learning rate can help traverse the loss landscape more efficiently.",
+    "reference_loss": 2.002828299999237,
+    "valid": true,
+    "improvement_pct": 1.0761090382940697,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 2,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0025,
+      "dropout": 0.02,
+      "weight_decay": 0.0005
+    },
+    "best_val_loss": 2.056180202960968,
+    "best_step": 300,
+    "elapsed_seconds": 12.70823654700007,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Increasing the learning rate slightly further to 0.0025 while keeping a very low dropout rate (0.02) and minimal weight decay (0.0005) will further accelerate convergence and minimize validation loss within the 300-step training budget.",
+    "reasoning": "Experiment 1 showed that reducing dropout (from 0.1 to 0.05), reducing weight decay (from 0.01 to 0.001), and increasing the learning rate (from 0.001 to 0.002) successfully improved validation loss from 2.003 to 1.981. Since the training budget is constrained to 300 steps, pushing the learning rate slightly higher and further reducing regularization should allow the model to learn even faster without severe overfitting.",
+    "reference_loss": 1.9812756836414338,
+    "valid": true,
+    "improvement_pct": -3.7806207353166177,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 3,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015,
+      "dropout": 0.05,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 1.9695037722587585,
+    "best_step": 300,
+    "elapsed_seconds": 12.454889240000057,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Tuning the learning rate closer to the optimal region around 0.0015 while retaining low regularization (dropout=0.05, weight_decay=0.001) will achieve a better balance between fast convergence and stability than either 0.002 or 0.0025 within the 300-step training budget.",
+    "reasoning": "Experiment 1 demonstrated that a moderate increase in learning rate to 0.002 combined with lower dropout (0.05) and weight decay (0.001) improved the baseline validation loss, achieving 1.981. However, Experiment 2 pushed the learning rate too high to 0.0025 with near-zero regularization, leading to instability and an increased validation loss of 2.056. This indicates an optimal learning rate likely exists between 0.001 and 0.002. Therefore, testing an intermediate learning rate of 0.0015 with the successful lower regularization settings from Experiment 1 represents a principled exploit-and-refine step.",
+    "reference_loss": 1.9812756836414338,
+    "valid": true,
+    "improvement_pct": 0.5941581719228204,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 4,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0017,
+      "dropout": 0.05,
+      "weight_decay": 0.001
+    },
+    "best_val_loss": 2.014425182342529,
+    "best_step": 300,
+    "elapsed_seconds": 12.417815236000024,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Refining the learning rate to an even more precise intermediate value of 0.0017 while maintaining low regularization (dropout=0.05, weight_decay=0.001) will achieve a lower validation loss than 0.0015 by striking a better convergence-stability trade-off within the 300-step training budget.",
+    "reasoning": "Experiment 1 (lr=0.002) achieved 1.981, and Experiment 3 (lr=0.0015) achieved 1.969, showing that moderate learning rates with reduced dropout (0.05) and weight decay (0.001) consistently outperform the baseline and aggressive values like 0.0025. Since the optimal learning rate appears to be densely located between 0.0015 and 0.002, testing 0.0017 with the proven regularization parameters will explore the fine-grained neighborhood of the current best result.",
+    "reference_loss": 1.9695037722587585,
+    "valid": true,
+    "improvement_pct": -2.2808491517765326,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 5,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015,
+      "dropout": 0.05,
+      "weight_decay": 0.0002
+    },
+    "best_val_loss": 1.9687128722667695,
+    "best_step": 300,
+    "elapsed_seconds": 12.40950997899995,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Tuning the weight decay even lower while keeping the optimal learning rate of 0.0015 and low dropout (0.05) will reduce regularization pressure further and improve final validation loss within the 300-step training budget.",
+    "reasoning": "Experiment 3 found the best validation loss so far (1.9695) using learning_rate=0.0015, dropout=0.05, and weight_decay=0.001. Experiments 1 and 3 both demonstrate that lower regularization benefits short-run training (300 steps). Exploring a slightly reduced weight_decay of 0.0002 while maintaining the successful learning_rate and dropout settings will test whether fine-tuning the penalty on weights can yield further improvements.",
+    "reference_loss": 1.9695037722587585,
+    "valid": true,
+    "improvement_pct": 0.04015732303380894,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 6,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015,
+      "dropout": 0.03,
+      "weight_decay": 0.0002
+    },
+    "best_val_loss": 1.9688664734363557,
+    "best_step": 300,
+    "elapsed_seconds": 12.283751097999811,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Slightly lowering the dropout rate to 0.03 while maintaining the optimal learning rate of 0.0015 and very low weight_decay of 0.0002 will further improve validation loss by reducing regularizer-induced underfitting within the short 300-step training budget.",
+    "reasoning": "Experiment 5 achieved the current best validation loss of 1.9687 using learning_rate=0.0015, dropout=0.05, and weight_decay=0.0002. Prior experiments (1, 3, 5) consistently show that lower regularization (smaller dropout and weight decay) benefits rapid convergence under the strict 300-step budget. Since weight_decay has been successfully minimized down to 0.0002, exploring a minor reduction in dropout from 0.05 to 0.03 at the proven optimal learning rate of 0.0015 is a logical next step to test the sensitivity of the model to even lighter regularization.",
+    "reference_loss": 1.9687128722667695,
+    "valid": true,
+    "improvement_pct": -0.007802111305816056,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 7,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0014,
+      "dropout": 0.05,
+      "weight_decay": 0.0002
+    },
+    "best_val_loss": 1.976736307144165,
+    "best_step": 300,
+    "elapsed_seconds": 12.513270248000026,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Testing an intermediate learning rate of 0.0014 with the current best regularization parameters (dropout=0.05, weight_decay=0.0002) will achieve optimal convergence and improve the validation loss further within the 300-step training budget.",
+    "reasoning": "Experiment 5 achieved the current best validation loss of 1.9687 using learning_rate=0.0015, dropout=0.05, and weight_decay=0.0002. Experiment 3 (lr=0.0015) and Experiment 1 (lr=0.002) both demonstrated that learning rates around 0.0015 are highly effective for rapid convergence in 300 steps. Since Experiment 6 showed that reducing dropout to 0.03 offered no improvement, we keep dropout at 0.05 while slightly probing around 0.0014 to see if fine-tuning the learning rate around the optimum yields further gains.",
+    "reference_loss": 1.9687128722667695,
+    "valid": true,
+    "improvement_pct": -0.40754723507026114,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 8,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.00155,
+      "dropout": 0.05,
+      "weight_decay": 0.0002
+    },
+    "best_val_loss": 1.974246084690094,
+    "best_step": 300,
+    "elapsed_seconds": 12.277731320000157,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Testing a learning rate slightly above 0.0015 (e.g., 0.00155) combined with the best-performing low regularization parameters (dropout=0.05, weight_decay=0.0002) will locate a finer optimum and improve validation loss within the 300-step budget.",
+    "reasoning": "Experiment 5 achieved the best validation loss so far (1.9687) using learning_rate=0.0015, dropout=0.05, and weight_decay=0.0002. Surrounding experiments (such as lr=0.0014 in Exp 7 and lr=0.0017 in Exp 4) suggest that the optimal learning rate is extremely close to 0.0015. Since weight decay (0.0002) and dropout (0.05) are well-calibrated for this 300-step short budget, performing a micro-exploration around 0.00155 will test if slightly faster gradient updates can push the validation loss lower without causing instability.",
+    "reference_loss": 1.9687128722667695,
+    "valid": true,
+    "improvement_pct": -0.281057359926416,
+    "decision": "DISCARD"
+  },
+  {
+    "experiment_id": 9,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015,
+      "dropout": 0.05,
+      "weight_decay": 0.0
+    },
+    "best_val_loss": 1.9686591386795045,
+    "best_step": 300,
+    "elapsed_seconds": 12.177114557999857,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Testing an even smaller weight decay value (e.g., 0.0) while keeping the optimal learning rate of 0.0015 and dropout of 0.05 will further reduce regularization pressure, enabling faster learning and a lower validation loss within the 300-step training budget.",
+    "reasoning": "Experiment 5 achieved the best validation loss so far (1.9687) by reducing weight decay from 0.001 to 0.002 while holding learning_rate at 0.0015 and dropout at 0.05. Experiments 1, 3, and 5 consistently demonstrate that lower regularization benefits rapid convergence in the constrained 300-step training window. Since micro-adjustments to the learning rate (0.0014, 0.00155, 0.0017) did not outperform 0.0015, the learning rate appears well-tuned at 0.0015. Therefore, exploring the lower bound of weight decay (0.0) represents a logical exploit-and-refine step to see if removing weight decay entirely enhances training efficiency for this short schedule.",
+    "reference_loss": 1.9687128722667695,
+    "valid": true,
+    "improvement_pct": 0.002729376539461845,
+    "decision": "KEEP"
+  },
+  {
+    "experiment_id": 10,
+    "status": "success",
+    "parameters": {
+      "learning_rate": 0.0015,
+      "dropout": 0.04,
+      "weight_decay": 0.0
+    },
+    "best_val_loss": 1.9787780821323395,
+    "best_step": 300,
+    "elapsed_seconds": 12.201383358000157,
+    "protocol_id": "tinystories_minigpt_benchmark_v2",
+    "hypothesis": "Reducing dropout slightly below 0.05 (e.g., to 0.04) while maintaining the optimal learning rate of 0.0015 and zero weight decay will further reduce regularization pressure and improve validation loss within the 300-step training budget.",
+    "reasoning": "Experiment 9 achieved the current best validation loss of 1.96866 by setting learning_rate=0.0015, dropout=0.05, and reducing weight_decay to its lower bound of 0.0. Prior experiments consistently demonstrate that lower regularization benefits rapid convergence under the strict 300-step budget. Since learning rate (0.0015) and weight decay (0.0) are well-optimized around their current values and micro-adjustments to learning rate failed to yield improvements, testing a minor reduction in dropout from 0.05 to 0.04 represents a precise exploit-and-refine step to push the model's performance further.",
+    "reference_loss": 1.9686591386795045,
+    "valid": true,
+    "improvement_pct": -0.5140018022430439,
+    "decision": "DISCARD"
+  }
+]

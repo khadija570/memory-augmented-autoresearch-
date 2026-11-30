@@ -1,0 +1,10 @@
+{
+  "methods": [
+    "random_search",
+    "standard_agent",
+    "memory_augmented"
+  ],
+  "runs_per_method": 3,
+  "experiments_per_run": 10,
+  "baseline_loss": 2.002828299999237
+}

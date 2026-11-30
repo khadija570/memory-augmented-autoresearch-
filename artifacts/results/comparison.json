@@ -1,0 +1,698 @@
+{
+  "random_search": {
+    "total_runs": 3,
+    "included_runs": 3,
+    "excluded_runs": 0,
+    "completed_only": true,
+    "metrics": {
+      "best_validation_loss": {
+        "n": 3,
+        "mean": 1.9514017224311828,
+        "std": 0.05218966826380716,
+        "min": 1.892519974708557,
+        "max": 1.9919541358947754
+      },
+      "relative_improvement_pct": {
+        "n": 3,
+        "mean": 2.56769776860422,
+        "std": 2.6057984233509703,
+        "min": 0.5429404060480756,
+        "max": 5.507627652890767
+      },
+      "normalized_convergence_auc": {
+        "n": 3,
+        "mean": 1.9650395196676254,
+        "std": 0.05227508627566022,
+        "min": 1.9047570013999937,
+        "max": 1.997863713502884
+      },
+      "experiments_to_best": {
+        "n": 3,
+        "mean": 6.666666666666667,
+        "std": 4.932882862316247,
+        "min": 1,
+        "max": 10
+      },
+      "input_tokens": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "output_tokens": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "thinking_tokens": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "total_tokens": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "llm_inference_seconds": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 124.42554983099983,
+        "std": 0.29235223164406876,
+        "min": 124.13681721699982,
+        "max": 124.72139199599974
+      },
+      "total_elapsed_seconds": {
+        "n": 3,
+        "mean": 125.94641633999997,
+        "std": 0.20869787972817946,
+        "min": 125.7410247339999,
+        "max": 126.15827038199996
+      },
+      "duplicate_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "invalid_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "operational_failures": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "successful_experiments": {
+        "n": 3,
+        "mean": 10,
+        "std": 0.0,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "planned_runs": 3,
+    "recorded_runs": 3,
+    "completed_runs": 3,
+    "incomplete_runs": 0,
+    "session_errors": 0,
+    "completion_rate_pct": 100.0,
+    "all_recorded_runs": {
+      "total_runs": 3,
+      "included_runs": 3,
+      "excluded_runs": 0,
+      "completed_only": false,
+      "metrics": {
+        "best_validation_loss": {
+          "n": 3,
+          "mean": 1.9514017224311828,
+          "std": 0.05218966826380716,
+          "min": 1.892519974708557,
+          "max": 1.9919541358947754
+        },
+        "relative_improvement_pct": {
+          "n": 3,
+          "mean": 2.56769776860422,
+          "std": 2.6057984233509703,
+          "min": 0.5429404060480756,
+          "max": 5.507627652890767
+        },
+        "normalized_convergence_auc": {
+          "n": 3,
+          "mean": 1.9650395196676254,
+          "std": 0.05227508627566022,
+          "min": 1.9047570013999937,
+          "max": 1.997863713502884
+        },
+        "experiments_to_best": {
+          "n": 3,
+          "mean": 6.666666666666667,
+          "std": 4.932882862316247,
+          "min": 1,
+          "max": 10
+        },
+        "input_tokens": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "output_tokens": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "thinking_tokens": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "total_tokens": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "llm_inference_seconds": {
+          "n": 3,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "training_seconds": {
+          "n": 3,
+          "mean": 124.42554983099983,
+          "std": 0.29235223164406876,
+          "min": 124.13681721699982,
+          "max": 124.72139199599974
+        },
+        "total_elapsed_seconds": {
+          "n": 3,
+          "mean": 125.94641633999997,
+          "std": 0.20869787972817946,
+          "min": 125.7410247339999,
+          "max": 126.15827038199996
+        },
+        "duplicate_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "invalid_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "operational_failures": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "successful_experiments": {
+          "n": 3,
+          "mean": 10,
+          "std": 0.0,
+          "min": 10,
+          "max": 10
+        }
+      }
+    }
+  },
+  "standard_agent": {
+    "total_runs": 3,
+    "included_runs": 3,
+    "excluded_runs": 0,
+    "completed_only": true,
+    "metrics": {
+      "best_validation_loss": {
+        "n": 3,
+        "mean": 1.9396817028522493,
+        "std": 0.03823446394367722,
+        "min": 1.8963467478752136,
+        "max": 1.9686591386795045
+      },
+      "relative_improvement_pct": {
+        "n": 3,
+        "mean": 3.152871224508457,
+        "std": 1.909023551529194,
+        "min": 1.706045461797479,
+        "max": 5.316559194018978
+      },
+      "normalized_convergence_auc": {
+        "n": 3,
+        "mean": 1.9495363427201906,
+        "std": 0.03203244213588716,
+        "min": 1.9130595463514328,
+        "max": 1.9730813258886335
+      },
+      "experiments_to_best": {
+        "n": 3,
+        "mean": 6,
+        "std": 2.6457513110645907,
+        "min": 4,
+        "max": 9
+      },
+      "input_tokens": {
+        "n": 3,
+        "mean": 26927.333333333332,
+        "std": 662.1679041854364,
+        "min": 26283,
+        "max": 27606
+      },
+      "output_tokens": {
+        "n": 3,
+        "mean": 2708.3333333333335,
+        "std": 192.73124638556493,
+        "min": 2537,
+        "max": 2917
+      },
+      "thinking_tokens": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null
+      },
+      "total_tokens": {
+        "n": 3,
+        "mean": 29635.666666666668,
+        "std": 853.7589433401757,
+        "min": 28820,
+        "max": 30523
+      },
+      "llm_inference_seconds": {
+        "n": 3,
+        "mean": 13.387174429000273,
+        "std": 0.3162624602400775,
+        "min": 13.023455011000351,
+        "max": 13.597372848000077
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 121.08195484566689,
+        "std": 2.555264854771503,
+        "min": 119.26483628200026,
+        "max": 124.00370526900019
+      },
+      "total_elapsed_seconds": {
+        "n": 3,
+        "mean": 136.09119864,
+        "std": 2.3209803010972747,
+        "min": 134.373459659,
+        "max": 138.73163461900003
+      },
+      "duplicate_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "invalid_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "operational_failures": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "successful_experiments": {
+        "n": 3,
+        "mean": 10,
+        "std": 0.0,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "planned_runs": 3,
+    "recorded_runs": 3,
+    "completed_runs": 3,
+    "incomplete_runs": 0,
+    "session_errors": 0,
+    "completion_rate_pct": 100.0,
+    "all_recorded_runs": {
+      "total_runs": 3,
+      "included_runs": 3,
+      "excluded_runs": 0,
+      "completed_only": false,
+      "metrics": {
+        "best_validation_loss": {
+          "n": 3,
+          "mean": 1.9396817028522493,
+          "std": 0.03823446394367722,
+          "min": 1.8963467478752136,
+          "max": 1.9686591386795045
+        },
+        "relative_improvement_pct": {
+          "n": 3,
+          "mean": 3.152871224508457,
+          "std": 1.909023551529194,
+          "min": 1.706045461797479,
+          "max": 5.316559194018978
+        },
+        "normalized_convergence_auc": {
+          "n": 3,
+          "mean": 1.9495363427201906,
+          "std": 0.03203244213588716,
+          "min": 1.9130595463514328,
+          "max": 1.9730813258886335
+        },
+        "experiments_to_best": {
+          "n": 3,
+          "mean": 6,
+          "std": 2.6457513110645907,
+          "min": 4,
+          "max": 9
+        },
+        "input_tokens": {
+          "n": 3,
+          "mean": 26927.333333333332,
+          "std": 662.1679041854364,
+          "min": 26283,
+          "max": 27606
+        },
+        "output_tokens": {
+          "n": 3,
+          "mean": 2708.3333333333335,
+          "std": 192.73124638556493,
+          "min": 2537,
+          "max": 2917
+        },
+        "thinking_tokens": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_tokens": {
+          "n": 3,
+          "mean": 29635.666666666668,
+          "std": 853.7589433401757,
+          "min": 28820,
+          "max": 30523
+        },
+        "llm_inference_seconds": {
+          "n": 3,
+          "mean": 13.387174429000273,
+          "std": 0.3162624602400775,
+          "min": 13.023455011000351,
+          "max": 13.597372848000077
+        },
+        "training_seconds": {
+          "n": 3,
+          "mean": 121.08195484566689,
+          "std": 2.555264854771503,
+          "min": 119.26483628200026,
+          "max": 124.00370526900019
+        },
+        "total_elapsed_seconds": {
+          "n": 3,
+          "mean": 136.09119864,
+          "std": 2.3209803010972747,
+          "min": 134.373459659,
+          "max": 138.73163461900003
+        },
+        "duplicate_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "invalid_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "operational_failures": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "successful_experiments": {
+          "n": 3,
+          "mean": 10,
+          "std": 0.0,
+          "min": 10,
+          "max": 10
+        }
+      }
+    }
+  },
+  "memory_augmented": {
+    "total_runs": 3,
+    "included_runs": 3,
+    "excluded_runs": 0,
+    "completed_only": true,
+    "metrics": {
+      "best_validation_loss": {
+        "n": 3,
+        "mean": 1.936133227745692,
+        "std": 0.026607634343269453,
+        "min": 1.9054147064685822,
+        "max": 1.951988011598587
+      },
+      "relative_improvement_pct": {
+        "n": 3,
+        "mean": 3.3300444303473498,
+        "std": 1.3285030146258465,
+        "min": 2.538424706734441,
+        "max": 4.8638015315986864
+      },
+      "normalized_convergence_auc": {
+        "n": 3,
+        "mean": 1.968177799085776,
+        "std": 0.0029696469824185535,
+        "min": 1.9653464218974115,
+        "max": 1.971268683373928
+      },
+      "experiments_to_best": {
+        "n": 3,
+        "mean": 9,
+        "std": 1.0,
+        "min": 8,
+        "max": 10
+      },
+      "input_tokens": {
+        "n": 3,
+        "mean": 27492,
+        "std": 3071.9858398111146,
+        "min": 24620,
+        "max": 30731
+      },
+      "output_tokens": {
+        "n": 3,
+        "mean": 2401.3333333333335,
+        "std": 200.6298415822864,
+        "min": 2171,
+        "max": 2538
+      },
+      "thinking_tokens": {
+        "n": 0,
+        "mean": null,
+        "std": null,
+        "min": null,
+        "max": null
+      },
+      "total_tokens": {
+        "n": 3,
+        "mean": 29893.333333333332,
+        "std": 2881.7385955935233,
+        "min": 27158,
+        "max": 32902
+      },
+      "llm_inference_seconds": {
+        "n": 3,
+        "mean": 13.507306629333092,
+        "std": 1.0105873810234292,
+        "min": 12.348071996999806,
+        "max": 14.202760705999708
+      },
+      "training_seconds": {
+        "n": 3,
+        "mean": 120.49834531166728,
+        "std": 0.9262819463000206,
+        "min": 119.72415144900037,
+        "max": 121.52455580200103
+      },
+      "total_elapsed_seconds": {
+        "n": 3,
+        "mean": 135.99518845166676,
+        "std": 1.4290243780982907,
+        "min": 134.61756976000015,
+        "max": 137.47059536200004
+      },
+      "duplicate_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "invalid_proposals": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "operational_failures": {
+        "n": 3,
+        "mean": 0,
+        "std": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "successful_experiments": {
+        "n": 3,
+        "mean": 10,
+        "std": 0.0,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "planned_runs": 3,
+    "recorded_runs": 3,
+    "completed_runs": 3,
+    "incomplete_runs": 0,
+    "session_errors": 0,
+    "completion_rate_pct": 100.0,
+    "all_recorded_runs": {
+      "total_runs": 3,
+      "included_runs": 3,
+      "excluded_runs": 0,
+      "completed_only": false,
+      "metrics": {
+        "best_validation_loss": {
+          "n": 3,
+          "mean": 1.936133227745692,
+          "std": 0.026607634343269453,
+          "min": 1.9054147064685822,
+          "max": 1.951988011598587
+        },
+        "relative_improvement_pct": {
+          "n": 3,
+          "mean": 3.3300444303473498,
+          "std": 1.3285030146258465,
+          "min": 2.538424706734441,
+          "max": 4.8638015315986864
+        },
+        "normalized_convergence_auc": {
+          "n": 3,
+          "mean": 1.968177799085776,
+          "std": 0.0029696469824185535,
+          "min": 1.9653464218974115,
+          "max": 1.971268683373928
+        },
+        "experiments_to_best": {
+          "n": 3,
+          "mean": 9,
+          "std": 1.0,
+          "min": 8,
+          "max": 10
+        },
+        "input_tokens": {
+          "n": 3,
+          "mean": 27492,
+          "std": 3071.9858398111146,
+          "min": 24620,
+          "max": 30731
+        },
+        "output_tokens": {
+          "n": 3,
+          "mean": 2401.3333333333335,
+          "std": 200.6298415822864,
+          "min": 2171,
+          "max": 2538
+        },
+        "thinking_tokens": {
+          "n": 0,
+          "mean": null,
+          "std": null,
+          "min": null,
+          "max": null
+        },
+        "total_tokens": {
+          "n": 3,
+          "mean": 29893.333333333332,
+          "std": 2881.7385955935233,
+          "min": 27158,
+          "max": 32902
+        },
+        "llm_inference_seconds": {
+          "n": 3,
+          "mean": 13.507306629333092,
+          "std": 1.0105873810234292,
+          "min": 12.348071996999806,
+          "max": 14.202760705999708
+        },
+        "training_seconds": {
+          "n": 3,
+          "mean": 120.49834531166728,
+          "std": 0.9262819463000206,
+          "min": 119.72415144900037,
+          "max": 121.52455580200103
+        },
+        "total_elapsed_seconds": {
+          "n": 3,
+          "mean": 135.99518845166676,
+          "std": 1.4290243780982907,
+          "min": 134.61756976000015,
+          "max": 137.47059536200004
+        },
+        "duplicate_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "invalid_proposals": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "operational_failures": {
+          "n": 3,
+          "mean": 0,
+          "std": 0.0,
+          "min": 0,
+          "max": 0
+        },
+        "successful_experiments": {
+          "n": 3,
+          "mean": 10,
+          "std": 0.0,
+          "min": 10,
+          "max": 10
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "benchmark_id": "20261130_210711_35c824ed",
+  "protocol_id": "tinystories_minigpt_benchmark_v2",
+  "status": "completed",
+  "planned_sessions": 9,
+  "recorded_sessions": 9,
+  "completed_sessions": 9,
+  "incomplete_sessions": 0,
+  "session_errors": 0,
+  "planned_experiments": 90,
+  "attempted_experiments": 90,
+  "successful_experiments": 90,
+  "total_elapsed_seconds": 1196.7648466319997
+}
