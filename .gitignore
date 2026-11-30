@@ -16,7 +16,12 @@ data/
 checkpoints/
 *.pt
 *.pth
+*.ckpt
 *.safetensors
+
+# Generated experimental outputs
+/results/*
+!/results/.gitkeep
 
 # Logs and temporary files
 *.log
